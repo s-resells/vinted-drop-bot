@@ -1,0 +1,18 @@
+{
+  "stores": [
+    {"name": "Best Vintage Wholesale", "base": "https://bestvintagewholesale.com"},
+    {"name": "Skelly Vintage Wholesale", "base": "https://skellyvintagewholesale.com"},
+    {"name": "Bulkhaus", "base": "https://bulkhaus.co.uk"},
+    {"name": "Vintage Wholesale Store", "base": "https://www.vintagewholesalestore.com"}
+  ],
+  "rules": [
+    {"label": "North Face puffer/rain/Gore-Tex", "all": ["north face"], "any": ["puffer", "rain", "gore", "nuptse", "shell", "ski"], "max_per_piece": 12},
+    {"label": "Patagonia", "all": ["patagonia"], "any": [], "max_per_piece": 18},
+    {"label": "Arc'teryx", "all": [], "any": ["arc'teryx", "arcteryx"], "max_per_piece": 25},
+    {"label": "North Face fleece/jacket", "all": ["north face"], "any": [], "max_per_piece": 8},
+    {"label": "Columbia", "all": ["columbia"], "any": [], "max_per_piece": 8},
+    {"label": "Outdoor brand fleece/jacket", "all": [], "any": ["berghaus", "helly hansen", "jack wolfskin", "marmot", "mountain hardwear", "eddie bauer", "nike acg", "salomon"], "max_per_piece": 8},
+    {"label": "Carhartt/Dickies trousers", "all": [], "any": ["carhartt", "dickies"], "max_per_piece": 10}
+  ],
+  "exclude": ["kids", "grade c", "c/d", "b/c", "christmas"]
+}
