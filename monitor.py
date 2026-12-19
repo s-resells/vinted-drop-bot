@@ -151,7 +151,7 @@ def main():
                 new_state[key] = avail
                 e = evaluate(store, p, v)
                 catalog.append([store["name"], p["title"], v.get("title", ""), v["price"], e["n"] if e else "", f"{e['per']:.2f}" if e else "",
-                                e["sell"] if e else "", f"{e['profit']:.0f}" if e else "", f"{e['roi']*100:.0f}" if e else "", "yes" if avail else "no"])
+                                e["sell"] if e else "", f"{e['profit']:.0f}" if e else "", f"{e['roi']*100:.0f}" if e else "", "yes" if avail else "no", f"{store['base']}/products/{p['handle']}", f"{store['base']}/cart/{v['id']}:1"])
                 if not avail or not e:
                     continue
                 evals.append(e)
@@ -163,7 +163,7 @@ def main():
     json.dump(new_state, open(STATE, "w"), indent=0, sort_keys=True)
     with open(os.path.join(HERE, "catalog.csv"), "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["store", "title", "variant", "price", "pieces", "cost_per_piece", "est_sell_each", "est_profit", "roi_pct", "in_stock"])
+        w.writerow(["store", "title", "variant", "price", "pieces", "cost_per_piece", "est_sell_each", "est_profit", "roi_pct", "in_stock", "page", "checkout"])
         w.writerows(sorted(catalog))
     if mode == "digest" or os.environ.get("TEST_ALERT"):
         digest(evals)
