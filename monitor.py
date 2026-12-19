@@ -51,6 +51,15 @@ def tg(method, **params):
 
 def chat_ids(state):
     """Use TELEGRAM_CHAT_ID if set; otherwise lock onto the first private chat that pressed Start."""
+    if not os.environ.get("TELEGRAM_TOKEN"):
+        print("TELEGRAM_TOKEN secret is not set.", file=sys.stderr)
+        return []
+    try:
+        me = tg("getMe") or {}
+        print("Telegram bot:", (me.get("result") or {}).get("username"))
+    except Exception as e:
+        print("Telegram token rejected:", e, file=sys.stderr)
+        return []
     if os.environ.get("TELEGRAM_CHAT_ID"):
         return [os.environ["TELEGRAM_CHAT_ID"]]
     if state.get("_chat_id"):
@@ -85,6 +94,7 @@ def main():
     first_run = not any(k for k in state if not k.startswith("_"))
     CHATS[:] = chat_ids(state)
     new_state, alerts = {k: v for k, v in state.items() if k.startswith("_")}, 0
+    catalog = []
     for store in cfg["stores"]:
         try:
             prods = fetch_products(store["base"])
@@ -101,6 +111,8 @@ def main():
                 key = f"{store['base']}|{v['id']}"
                 avail = bool(v.get("available"))
                 new_state[key] = avail
+                np_ = pieces(p["title"], v.get("title"))
+                catalog.append([store["name"], p["title"], "" if v.get("title") == "Default Title" else v.get("title", ""), v["price"], np_ or "", f"{float(v['price'])/np_:.2f}" if np_ else "", "yes" if avail else "no", p.get("published_at", "")[:10]])
                 if not rule or not avail or state.get(key) is True or first_run:
                     continue
                 n = pieces(p["title"], v.get("title"))
@@ -116,6 +128,11 @@ def main():
                        buy, "urgent" if good else "default")
                 alerts += 1
     json.dump(new_state, open(STATE, "w"), indent=0, sort_keys=True)
+    import csv
+    with open(os.path.join(HERE, "catalog.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["store", "title", "variant", "price", "pieces", "per_piece", "in_stock", "published"])
+        w.writerows(sorted(catalog))
     print(f"done, {alerts} alerts" + (" (first run: baseline saved, no alerts)" if first_run else ""))
     if os.environ.get("TEST_ALERT"):
         notify("Test: drop alerts are working", "You'll get alerts like this when a matching bundle comes in stock.", cfg["stores"][0]["base"], "default")
