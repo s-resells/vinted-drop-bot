@@ -1,18 +1,635 @@
 {
-  "stores": [
-    {"name": "Best Vintage Wholesale", "base": "https://bestvintagewholesale.com"},
-    {"name": "Skelly Vintage Wholesale", "base": "https://skellyvintagewholesale.com"},
-    {"name": "Bulkhaus", "base": "https://bulkhaus.co.uk"},
-    {"name": "Vintage Wholesale Store", "base": "https://www.vintagewholesalestore.com"}
+ "stores": [
+  {
+   "name": "Best Vintage Wholesale",
+   "base": "https://bestvintagewholesale.com",
+   "vat": 1.0
+  },
+  {
+   "name": "Skelly Vintage Wholesale",
+   "base": "https://skellyvintagewholesale.com",
+   "vat": 1.0
+  },
+  {
+   "name": "Bulkhaus",
+   "base": "https://bulkhaus.co.uk",
+   "vat": 1.0
+  },
+  {
+   "name": "Vintage Wholesale Store",
+   "base": "https://www.vintagewholesalestore.com",
+   "vat": 1.2
+  }
+ ],
+ "costs": {
+  "packaging_per_item": 0.45,
+  "dud_value_share": 0.3
+ },
+ "dud_rate_by_grade": {
+  "c/d": 0.45,
+  "b/c": 0.25,
+  "a/b/c": 0.2,
+  "abc": 0.2,
+  "a/b": 0.12,
+  "grade a": 0.08,
+  "default": 0.15
+ },
+ "alert": {
+  "buy_now_min_roi": 1.0,
+  "buy_now_min_profit": 100,
+  "quiet_min_roi": 0.6,
+  "digest_min_roi": 0.8,
+  "digest_top": 8
+ },
+ "exclude": [
+  "sealed sack",
+  "kg",
+  "broken",
+  "christmas",
+  "ties",
+  "scarves",
+  "blank"
+ ],
+ "resale": [
+  [
+   "band",
+   15
   ],
-  "rules": [
-    {"label": "North Face puffer/rain/Gore-Tex", "all": ["north face"], "any": ["puffer", "rain", "gore", "nuptse", "shell", "ski"], "max_per_piece": 12},
-    {"label": "Patagonia", "all": ["patagonia"], "any": [], "max_per_piece": 18},
-    {"label": "Arc'teryx", "all": [], "any": ["arc'teryx", "arcteryx"], "max_per_piece": 25},
-    {"label": "North Face fleece/jacket", "all": ["north face"], "any": [], "max_per_piece": 8},
-    {"label": "Columbia", "all": ["columbia"], "any": [], "max_per_piece": 8},
-    {"label": "Outdoor brand fleece/jacket", "all": [], "any": ["berghaus", "helly hansen", "jack wolfskin", "marmot", "mountain hardwear", "eddie bauer", "nike acg", "salomon"], "max_per_piece": 8},
-    {"label": "Carhartt/Dickies trousers", "all": [], "any": ["carhartt", "dickies"], "max_per_piece": 10}
+  [
+   "single stitch",
+   14
   ],
-  "exclude": ["kids", "grade c", "c/d", "b/c", "christmas"]
+  [
+   "usa sports jersey",
+   22
+  ],
+  [
+   "t-shirt",
+   10
+  ],
+  [
+   "t-shirts",
+   10
+  ],
+  [
+   "carpenter shorts",
+   12
+  ],
+  [
+   "cargo shorts",
+   12
+  ],
+  [
+   "dickies shorts",
+   15
+  ],
+  [
+   "columbia fishing",
+   14
+  ],
+  [
+   "wrangler & lee cargo",
+   12
+  ],
+  [
+   "north face puffer",
+   50
+  ],
+  [
+   "north face premium puffer",
+   60
+  ],
+  [
+   "north face denali",
+   35
+  ],
+  [
+   "north face fleece",
+   25
+  ],
+  [
+   "north face",
+   30
+  ],
+  [
+   "arc'teryx",
+   60
+  ],
+  [
+   "arcteryx",
+   60
+  ],
+  [
+   "patagonia",
+   35
+  ],
+  [
+   "columbia fleece",
+   20
+  ],
+  [
+   "columbia",
+   26
+  ],
+  [
+   "helly hansen",
+   22
+  ],
+  [
+   "berghaus",
+   22
+  ],
+  [
+   "jack wolfskin",
+   18
+  ],
+  [
+   "marmot",
+   22
+  ],
+  [
+   "mountain hardwear",
+   22
+  ],
+  [
+   "eddie bauer",
+   20
+  ],
+  [
+   "nike acg",
+   35
+  ],
+  [
+   "carhartt",
+   28
+  ],
+  [
+   "dickies coverall",
+   30
+  ],
+  [
+   "dickies pants",
+   22
+  ],
+  [
+   "dickies",
+   22
+  ],
+  [
+   "carpenter",
+   20
+  ],
+  [
+   "workwear jacket",
+   28
+  ],
+  [
+   "levi",
+   22
+  ],
+  [
+   "gloria vanderbilt",
+   12
+  ],
+  [
+   "gloria vanderbelt",
+   12
+  ],
+  [
+   "lee & wrangler",
+   14
+  ],
+  [
+   "wrangler & lee",
+   14
+  ],
+  [
+   "lee jeans",
+   14
+  ],
+  [
+   "wrangler jeans",
+   14
+  ],
+  [
+   "y2k womens jeans",
+   16
+  ],
+  [
+   "y2k jeans",
+   16
+  ],
+  [
+   "women's y2k jeans",
+   16
+  ],
+  [
+   "flared",
+   16
+  ],
+  [
+   "momsy",
+   15
+  ],
+  [
+   "high waisted jeans",
+   15
+  ],
+  [
+   "barbour shirt",
+   18
+  ],
+  [
+   "wax jacket",
+   28
+  ],
+  [
+   "barbour",
+   35
+  ],
+  [
+   "burberry",
+   70
+  ],
+  [
+   "ralph lauren",
+   25
+  ],
+  [
+   "hugo boss",
+   18
+  ],
+  [
+   "tommy hilfiger",
+   16
+  ],
+  [
+   "coogi",
+   35
+  ],
+  [
+   "mohair",
+   22
+  ],
+  [
+   "fisherman",
+   22
+  ],
+  [
+   "norwegian",
+   22
+  ],
+  [
+   "cosby",
+   18
+  ],
+  [
+   "funky patterned knit",
+   18
+  ],
+  [
+   "patterned knit",
+   16
+  ],
+  [
+   "animal knit",
+   18
+  ],
+  [
+   "argyle",
+   12
+  ],
+  [
+   "chunky branded knit",
+   16
+  ],
+  [
+   "branded knit",
+   14
+  ],
+  [
+   "college",
+   18
+  ],
+  [
+   "american sports",
+   18
+  ],
+  [
+   "pro sport",
+   18
+  ],
+  [
+   "champion",
+   16
+  ],
+  [
+   "russell graphic",
+   14
+  ],
+  [
+   "graphic sweatshirt",
+   15
+  ],
+  [
+   "branded mix hoodies",
+   16
+  ],
+  [
+   "sport branded hoodies",
+   16
+  ],
+  [
+   "printed hoodies",
+   14
+  ],
+  [
+   "rugby",
+   18
+  ],
+  [
+   "branded polo",
+   12
+  ],
+  [
+   "branded t-shirts",
+   10
+  ],
+  [
+   "branded sports t-shirts",
+   10
+  ],
+  [
+   "varsity t-shirt",
+   10
+  ],
+  [
+   "o'neill",
+   9
+  ],
+  [
+   "o’neill",
+   9
+  ],
+  [
+   "chamoi",
+   15
+  ],
+  [
+   "us branded flannel",
+   14
+  ],
+  [
+   "flannel",
+   13
+  ],
+  [
+   "hawaiian",
+   12
+  ],
+  [
+   "crazy",
+   12
+  ],
+  [
+   "corduroy shirt",
+   13
+  ],
+  [
+   "western",
+   14
+  ],
+  [
+   "heavy cotton shirt",
+   13
+  ],
+  [
+   "track pants",
+   15
+  ],
+  [
+   "jogger",
+   14
+  ],
+  [
+   "basketball shorts",
+   12
+  ],
+  [
+   "hip hop shorts",
+   15
+  ],
+  [
+   "jort",
+   13
+  ],
+  [
+   "branded cargo",
+   13
+  ],
+  [
+   "cargo trousers",
+   18
+  ],
+  [
+   "sports shorts",
+   9
+  ],
+  [
+   "swim",
+   9
+  ],
+  [
+   "board shorts",
+   9
+  ],
+  [
+   "sheepskin",
+   45
+  ],
+  [
+   "shearling",
+   45
+  ],
+  [
+   "varsity jacket",
+   40
+  ],
+  [
+   "suede jacket",
+   30
+  ],
+  [
+   "leather jacket",
+   30
+  ],
+  [
+   "embroidered",
+   25
+  ],
+  [
+   "trucker",
+   22
+  ],
+  [
+   "denim jacket",
+   20
+  ],
+  [
+   "military jacket",
+   20
+  ],
+  [
+   "satin bomber",
+   20
+  ],
+  [
+   "tech jacket",
+   20
+  ],
+  [
+   "windbreaker",
+   15
+  ],
+  [
+   "shellsuit",
+   15
+  ],
+  [
+   "quilted",
+   20
+  ],
+  [
+   "wool coat",
+   25
+  ],
+  [
+   "trench",
+   28
+  ],
+  [
+   "corduroy jacket",
+   25
+  ],
+  [
+   "cpo",
+   22
+  ],
+  [
+   "coach jacket",
+   14
+  ],
+  [
+   "ski",
+   20
+  ],
+  [
+   "crazy pattern fleece",
+   18
+  ],
+  [
+   "pattern fleece",
+   18
+  ],
+  [
+   "branded fleece gilet",
+   12
+  ],
+  [
+   "fleece gilet",
+   10
+  ],
+  [
+   "branded fleece",
+   16
+  ],
+  [
+   "mixed fleece",
+   14
+  ],
+  [
+   "dungaree",
+   20
+  ],
+  [
+   "sequin",
+   16
+  ],
+  [
+   "occasion dress",
+   18
+  ],
+  [
+   "80s dress",
+   14
+  ],
+  [
+   "cheerleader",
+   14
+  ],
+  [
+   "pleated skirt",
+   14
+  ],
+  [
+   "denim skirt",
+   12
+  ],
+  [
+   "midi",
+   12
+  ],
+  [
+   "mini skirt",
+   11
+  ],
+  [
+   "corduroy trousers",
+   14
+  ],
+  [
+   "corduroy pants",
+   14
+  ],
+  [
+   "corduroy jeans",
+   14
+  ],
+  [
+   "wool trousers",
+   14
+  ],
+  [
+   "chino trousers",
+   12
+  ],
+  [
+   "tweed blazer",
+   18
+  ],
+  [
+   "corduroy blazer",
+   20
+  ],
+  [
+   "suit jacket & trouser",
+   28
+  ],
+  [
+   "blazer",
+   14
+  ],
+  [
+   "kids premium brand",
+   7
+  ],
+  [
+   "skirt",
+   11
+  ],
+  [
+   "skirts",
+   11
+  ]
+ ]
 }

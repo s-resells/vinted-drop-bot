@@ -1,11 +1,13 @@
 # Vinted drop bot
 
-Checks UK vintage wholesalers (Shopify stores) for outdoor and workwear bundles coming back in stock, and sends a Telegram alert with a one-tap checkout button.
+Watches 4 UK vintage wholesalers (Shopify stores) every 5 minutes. For every bundle it estimates Vinted profit (pieces x typical Vinted price, minus bundle cost, duds by grade, packaging) and messages you on Telegram:
 
-- Stores and buying rules: `config.json` (max price per piece per brand, exclusions).
-- Runs on GitHub Actions on a schedule (`.github/workflows/watch.yml`).
-- Alert priority: `urgent` when the bundle is under the max price per piece, `default` otherwise.
-- Phone setup: create a bot with @BotFather, store its token as the `TELEGRAM_TOKEN` repo secret, open the bot and press Start. The first private chat to press Start is locked in (or set `TELEGRAM_CHAT_ID`).
-- Test: Actions tab, "Watch for bundle drops", Run workflow, tick "Send a test notification".
+- **BUY NOW** (loud): a newly in-stock bundle with 100%+ estimated return and £100+ estimated profit.
+- **New drop** (quiet): 60%+ estimated return.
+- **Daily list** at about 9am UK: the 8 most profitable bundles in stock right now.
 
-The bot only reads public product feeds (`/products.json`) every 30 minutes and never adds to basket or buys.
+Every message has a **Checkout** button that opens the store's checkout with the bundle already in the basket (guest checkout, Apple Pay where the store offers it).
+
+Edit `config.json` to change stores, typical Vinted prices (`resale`), dud rates or alert thresholds. `catalog.csv` is refreshed every run with every bundle's estimated profit.
+
+Setup: create a bot with @BotFather, save its token as the `TELEGRAM_TOKEN` repo secret, open the bot and press Start.
